@@ -6,7 +6,7 @@
 ```
 
 **About all recipes:**
-As Bukkit doesn't let you to use ingredients with custom names, lore, nbt, I'm doing it for myself. So far, only `shaped and shapeless` recipes is working partionaly fine. There is no how to check the source item for the `furnace recipe`, so it only get the `id and data`.
+As Bukkit doesn't let you to use ingredients with custom names, lore, nbt, I'm doing it for myself. So far, only `shaped and shapeless` recipes is working partially fine. There is no how to check the source item for the `furnace recipe`, so it only get the `id and data`.
 You don't need to register the `air`, only if you want to have it in the recipe.
 
 **About shapeless recipe:**
