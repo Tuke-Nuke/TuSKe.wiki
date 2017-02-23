@@ -51,7 +51,7 @@ slot %number% of %player% is(n't| not) [a] gui
 
 **What the effects do**:
 
-There is 4 types of actions: `do nothing` (aka as `unbreakable` from SkQuery), `run command`, `run function` and `run event`.
+There is 4 types of actions: `do nothing` (aka as `unstealable` from SkQuery), `run command`, `run function` and `run event`.
 
 The first 3 types have an option to close the GUI when you click on it, just include the `to close`. And it also has an option to only do the action with certain click type, just include the `using %clicktype%`.
 Possible click types:
