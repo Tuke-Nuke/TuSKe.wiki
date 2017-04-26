@@ -1,3 +1,5 @@
+# If you are new here, please consider to use the new tutorial [here](link)
+
 **About**:
 
 GUI Manager is a system to help you to make your GUIs easily, making automatically to handle any possible way the player has to get the item out.
@@ -6,6 +8,7 @@ GUI Manager is a system to help you to make your GUIs easily, making automatical
 
 <details><summary>Open inventory</summary>
 <p>
+
 ```
 #Effect
 open (virtual %inventory type% inventory [with size %integer%] [(named|with (name|title)) %string%]) to %players%
@@ -13,9 +16,11 @@ open (virtual %inventory type% inventory [with size %integer%] [(named|with (nam
 #Only the expression between parentheses is from TuSKe, which returns a blank inventory.
 #The rest is just the effect from vanilla Skript.
 ```
+
 </p></details>
 <details><summary>Create a GUI</summary>
 <p>
+
 ```
 #Effects
 (format|create|make) [a] gui slot %integers% of %players% with %item stack% [to [do] nothing]
@@ -31,6 +36,7 @@ open (virtual %inventory type% inventory [with size %integer%] [(named|with (nam
 <p></details>
 <details><summary>Remove a GUI</summary>
 <p>
+
 ```
 #Effects
 (unformat|remove) [the] gui slot %integers% of %players%
@@ -40,6 +46,7 @@ open (virtual %inventory type% inventory [with size %integer%] [(named|with (nam
 <p></details>
 <details><summary>Conditions</summary>
 <p>
+
 ```
 %player% has [a] gui
 %player% does(n't| not) have [a] gui
@@ -48,6 +55,7 @@ slot %number% of %player% is [a] gui
 slot %number% of %player% is(n't| not) [a] gui
 ```
 <p></details>
+<br>
 
 **What the effects do**:
 
@@ -57,6 +65,7 @@ The first 3 types have an option to close the GUI when you click on it, just inc
 Possible click types:
 <details><summary>Mirreski's fork (Skript v2.2-8b)</summary>
 <p>
+
 ```
 left
 right
@@ -71,6 +80,7 @@ control drop
 </p></details>
 <details><summary>Bensku's fork (Most used one for 1.9+, also the type is called `click action` in this fork)</summary>
 <p>
+
 ```
 left mouse button
 right mouse button
@@ -83,7 +93,7 @@ drop key
 drop key with control
 ```
 </p></details>
-
+<br>
 The `run command` and `run function` have a possibility to only do the action if the the player clicks on it using a specific item in his cursor.
 Just include the `(using|with) cursor [item] %itemstack%`.
 
@@ -94,6 +104,7 @@ Just include the `(using|with) cursor [item] %itemstack%`.
 The last one, `Run event`, is just in case you want to execute more codes and still want your gui be safe against stole items. This one doesn't have any detaills and it will run an event **only when click on gui slots that uses this effect**:
 <details><summary>Event</summary>
 <p>
+
 ```
 [on] gui (action|click)
 
@@ -111,6 +122,7 @@ event-type : the click type (left, right ...)
 #In case you have Bensku's fork, is prefered that you use 'event-string', which returns the same thing but in string form.
 ```
 </p></details>
+<br>
 
 **Basic structure**:
 
@@ -119,11 +131,13 @@ To make a gui, you just need two simple steps:
 * Use any of effects above to create a gui.
 
 That's a basic example of what your code will need to be.
+<br>
 
 **Examples**:
 
 <details><summary>Testing all effects</summary>
 <p>
+
 ```
 command /gui:
 	trigger:
@@ -163,6 +177,7 @@ on gui click:
 </p></details>
 <details><summary>Multi-action example</summary>
 <p>
+
 ```
 function changeName(p: Player, clicktype: String):
 	set {_number} to name of slot 4 of {_p}'s current inventory parsed as number #Requires SkQuery or Bensku's fork
@@ -192,6 +207,7 @@ command /multiactionExample:
 <p></details>
 <details><summary>Multi-pages gui</summary>
 <p>
+
 ```
 function openMenu(p: Player, type: String):
     if {_type} is "page 1":
@@ -206,6 +222,7 @@ function openMenu(p: Player, type: String):
         make a gui slot 0 of {_p} with stone named "Go back to page 1" to run function openMeny({_p}, "page 1")
 ```
 </p></details>
+<br>
 
 **Things you should know**:
 
