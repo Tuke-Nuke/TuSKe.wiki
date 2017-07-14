@@ -167,13 +167,13 @@ Syntax | `%player% has [a] gui`
 
 EffEvaluateSection |   |
 -|-
-Syntax | `evaluate [logging [[the] error[s]] in %objects%]`
+Syntax | `eval[uate] [logging [[the] error[s]] in %objects%] [with safety]`
 
 **No examples provided**
 
 ----
 
-Create a GUI | It creates a new gui with a given id (optional), using a base inventory, and a shape (optional) For more info, read the tutorial <link> |
+Create a GUI | It creates a new gui with a given id (optional), using a base inventory, and a shape (optional) For more info, read the \[here\](https://github.com/Tuke-Nuke/TuSKe/wiki/GUI-Manager) |
 -|-
 Syntax | `create [a] [new] gui [[with id] %string%] with %inventory% [and shape %strings%]`
 | | `(change\|edit) %guiinventory%`
@@ -183,7 +183,7 @@ Since | `1.7.5`
 on skript load:
     create a gui with id "LobbySelector" with virtual chest with 4 rows named "&4Lobby Selector":
         make gui slot 2 with diamond sword named "PVP":
-            execute player command "/server pvp"
+            execute player command "/server pvp" #'on skript load' event doesn't have a 'player', but it will recognize it as it does have.
         make gui slot 4 with grass named "SkyBlock":
             execute player command "/server skyblock"
  
@@ -196,12 +196,12 @@ command /lobby:
 
 EffFormatGUI |   |
 -|-
-Syntax | `(format\|create\|make) [a] gui slot %numbers% of %players% with %itemstack% [to [do] nothing]`
-| | `(format\|create\|make) [a] gui slot %numbers% of %players% with %itemstack% to (close\|open %inventory%) [(using\|with) %string/clicktype% [(button\|click\|action)]]`
-| | `(format\|create\|make) [a] gui slot %numbers% of %players% with %itemstack% to (run\|exe[cute]) [(using\|with) %string/clicktype% [(button\|click\|action)]]`
-| | `(format\|create\|make) [a] gui slot %numbers% of %players% with %itemstack% to [(close\|open %inventory%) then] (run\|exe[cute]) %commandsender% command %string% [(using\|with) perm[ission] %string%][[(,\| and)] (using\|with) %string/clicktype% [(button\|click\|action)]][[(,\| and)] (using\|with) cursor [item] %itemstack%]`
-| | `(format\|create\|make) [a] gui slot %numbers% of %players% with %itemstack% to [(close\|open %inventory%) then] (run\|exe[cute]) function <(.+)>\([<.[*]>]\)[[(,\| and)] (using\|with) %string/clicktype% [(button\|click\|action)]][[(,\| and)] (using\|with) cursor [item] %itemstack%]`
-| | `(format\|create\|make) [a] gui slot %numbers% of %players% with %itemstack% to (run\|exe[cute]) [gui [click]] event`
+Syntax | `(format\|create\|make) [a] gui slot [%numbers%] of %players% with %itemstack% [to [do] nothing]`
+| | `(format\|create\|make) [a] gui slot [%numbers%] of %players% with %itemstack% to (close\|open %inventory%) [(using\|with) %string/clicktype% [(button\|click\|action)]]`
+| | `(format\|create\|make) [a] gui slot [%numbers%] of %players% with %itemstack% to (run\|exe[cute]) [(using\|with) %string/clicktype% [(button\|click\|action)]]`
+| | `(format\|create\|make) [a] gui slot [%numbers%] of %players% with %itemstack% to [(close\|open %inventory%) then] (run\|exe[cute]) %commandsender% command %string% [(using\|with) perm[ission] %string%][[(,\| and)] (using\|with) %string/clicktype% [(button\|click\|action)]][[(,\| and)] (using\|with) cursor [item] %itemstack%]`
+| | `(format\|create\|make) [a] gui slot [%numbers%] of %players% with %itemstack% to [(close\|open %inventory%) then] (run\|exe[cute]) function <(.+)>\([<.[*]>]\)[[(,\| and)] (using\|with) %string/clicktype% [(button\|click\|action)]][[(,\| and)] (using\|with) cursor [item] %itemstack%]`
+| | `(format\|create\|make) [a] gui slot [%numbers%] of %players% with %itemstack% to (run\|exe[cute]) [gui [click]] event`
 
 **No examples provided**
 
@@ -250,11 +250,20 @@ Syntax | `unregister [the] [custom] enchantment %customenchantment%`
 
 ----
 
-EffCancelDrop |   |
+Cancel Drops | Cancels the drops of items, experiences or both in death events, where it won't drop the **player** items (like gamerule KeepInventory), or cancel the item drop of break block event (for minecraft 1.12+ only). |
 -|-
-Syntax | `cancel [the] drops [of (inventory\|[e]xp[periences])]`
+Syntax | `cancel [the] drops`
+| | `cancel [the] drops of [e]xp[perience][s]`
+| | `cancel [the] drops of (inventory\|items)`
+Since | `1.0, 1.8.1 (block break event)`
 
-**No examples provided**
+```vbs
+on death of player:
+    cancel the drops #It won't drop the experience and items.
+ 
+on break of diamond ore:
+    cancel the drops of items #It won't drop the items only.
+```
 
 ----
 
@@ -266,10 +275,10 @@ Syntax | `eject record (of\|from\|) %block%`
 
 ----
 
-Evaluate | This effect will run any Skript effect/condition from a given string or piece of code. The difference between {{effects\|EvaluateInputEffect\|SkQuery effect}} and this is basically it returns all syntaxes errors instead of send them to the console, It can evaluate a long amount of code and see them easily instead of beeing in one line.  For example, you can run a effect from a string, from a piece of code (without beeing quoted) or the entiry section of code. |
+Evaluate | This effect will run any Skript effect/condition from a given string or piece of code. The difference between {{effects\|EvaluateInputEffect\|SkQuery effect}} and this is basically it returns all syntaxes errors instead of send them to the console, It can evaluate a long amount of code and see them easily instead of beeing in one line.  For example, you can run a effect from a string, from a piece of code (without beeing quoted) or the entiry section of code. Starting from 1.8, you can disallow some syntaxes when evaluating. Read more about it at config file (`TuSKe/config.yml`). |
 -|-
-Syntax | `evaluate[ logging [[the] error[s]] in %objects%]: (%strings%\|<.[+]>)`
-Since | `1.7.5`
+Syntax | `eval[uate][ logging [[the] error[s]] in %objects%][ with safety]: (%strings%\|<.[+]>)`
+Since | `1.7.5, 1.8 (filtering syntaxes)`
 
 ```vbs
 set {_effect} to "send"
@@ -374,7 +383,6 @@ Syntax | `(unformat\|remove\|clear\|reset) [the] gui slot %numbers% of %players%
 | | `(unformat\|remove\|clear\|reset) [all] [the] gui slots of %players%`
 
 **No examples provided**
-
 
 </details><br>
 <details><summary>Expressions</summary>
@@ -740,6 +748,33 @@ Syntax | `[the] [all] recipes of %itemstack%`
 
 ----
 
+Recipe Owner | Starting from minecraft 1.12, recipes have now the register plugin. If it is a minecraft recipe, it will return as `Minecraft`, if it is an old recipe plugin, it will return as `Bukkit` and everything else will return the plugin's name. **Only for Shaped and Shapeless recipes** |
+-|-
+Syntax | `[the] recipe owner of %recipes%`
+| | `%recipes%'[s] recipe owner`
+Since | `1.8`
+
+```vbs
+loop recipes of held item:
+    if recipe owner of loop-recipe is "Minecraft":
+        send "That's a vanilla recipe!"
+```
+
+----
+
+Recipe ID | Starting from minecraft 1.12, the recipes now has a unique id. Recipes registered by minecraft will have a id `minecraft:%the result item's name%`, an old recipe plugin will be `bukkit:%random uuid%`, while TuSKe will have its id as `tuske:%last recipe id + 1%`. Other plugins may have a different format, but always following `<plugin>:<key>`.**Only for Shaped and Shapeless recipes** |
+-|-
+Syntax | `[the] recipe (id\|name\|key) of %recipes%`
+| | `%recipes%'[s] recipe (id\|name\|key)`
+Since | `1.8`
+
+```vbs
+loop recipes of held item:
+    add "{recipeBook:{recipes:["%recipe id of loop-recipe%"]}}" to player's nbt
+```
+
+----
+
 ExprItemsOfRecipe |   |
 -|-
 Syntax | `[the] [all] ingredients of %recipe%`
@@ -958,10 +993,10 @@ Syntax | `[the] (cat\|ocelot) type of %entity%`
 
 ----
 
-ExprMaxLevel |   |
+ExprRarity |   |
 -|-
-Syntax | `[the] max level of %customenchantment%`
-| | `%customenchantment%'[s] max level`
+Syntax | `[the] rarity of %customenchantment%`
+| | `%customenchantment%'[s] rarity`
 
 **No examples provided**
 
