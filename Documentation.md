@@ -14,12 +14,12 @@ Current progress:
 - [ ] Update all syntax to include a proper name, description and examples
  
 ## Summary
-  * [Events](#Events)
-  * [Conditions](#Conditions)
-  * [Effects](#Effects)
-  * [Expressions](#Expressions)
-  * [Types](#Types)
-<br>
+  * [Events](#events)
+  * [Conditions](#conditions)
+  * [Effects](#effects)
+  * [Expressions](#expressions)
+  * [Types](#types)
+
 ## Events
  
 ### On Anvil Combine
@@ -272,7 +272,7 @@ event-world
   <th><div title="It means if you can cancel this event from happening or not."><a href ="http://bensku.github.io/Skript/effects.html#EffCancelEvent">Cancellable</a></div></th>
   <td>true</td>
 </table>
-<br>
+
 ## Conditions
  
 ### CondCanEat
@@ -463,7 +463,7 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
 </table>
-<br>
+
 ## Effects
  
 ### Cancel Drops
@@ -890,7 +890,7 @@ Used to format a gui slot inside of gui creation/editing section
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
 </table>
-<br>
+
 ## Expressions
  
 ### All Recipes
@@ -2589,7 +2589,7 @@ split %string% (with|by|using) %number% [char[acter][s]]
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
 </table>
-<br>
+
 ## Types
  
 ### Click Type/Action
@@ -2834,4 +2834,3 @@ command /gui:
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.7.5</td>
 </table>
-<br>
