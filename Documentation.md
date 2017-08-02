@@ -10,7 +10,7 @@ Current progress:
 - [ ] Include the syntaxes of plugin hooks and separate them by sections for each one.
 - [x] An easy and readable syntax format.
 - [x] Show some details of a syntax, such as return type and changers of expressions and event values.
-- [ ] Fix some syntax in wrong section due to internal reasons.
+- [x] Fix some syntax in wrong section due to internal reasons.
 - [ ] Update all syntax to include a proper name, description and examples
  
 ## Summary
