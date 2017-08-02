@@ -13,7 +13,14 @@ Current progress:
 - [ ] Fix some syntax in wrong section due to internal reasons.
 - [ ] Update all syntax to include a proper name, description and examples
  
-<details><summary>Events</summary><p>
+## Summary
+  * [Events](#Events)
+  * [Conditions](#Conditions)
+  * [Effects](#Effects)
+  * [Expressions](#Expressions)
+  * [Types](#Types)
+<br>
+## Events
  
 ### On Anvil Combine
 No description available yet.
@@ -29,8 +36,8 @@ No description available yet.
 <details><summary>Event values</summary><p>
  
 ```java
-event-inventory
 event-player
+event-inventory
 ```
  
 </p></details>
@@ -59,9 +66,9 @@ No description available yet.
 <details><summary>Event values</summary><p>
  
 ```java
-event-string
-event-inventory
 event-player
+event-inventory
+event-string
 event-itemstack
 ```
  
@@ -91,12 +98,12 @@ No description available yet.
 <details><summary>Event values</summary><p>
  
 ```java
-event-string
-event-inventory
 event-player
-event-clickaction
-event-itemstack
+event-inventory
 event-integer
+event-string
+event-clicktype
+event-itemstack
 ```
  
 </p></details>
@@ -125,9 +132,9 @@ No description available yet.
 <details><summary>Event values</summary><p>
  
 ```java
-event-string
-event-inventory
 event-player
+event-inventory
+event-string
 event-itemstack
 ```
  
@@ -157,8 +164,8 @@ No description available yet.
 <details><summary>Event values</summary><p>
  
 ```java
-event-string
 event-player
+event-string
 event-itemstack
 ```
  
@@ -188,10 +195,9 @@ No description available yet.
 <details><summary>Event values</summary><p>
  
 ```java
-event-inventory
-event-slot
 event-player
 event-recipe
+event-inventory
 event-itemstack
 ```
  
@@ -222,8 +228,8 @@ No description available yet.
  
 ```java
 event-player
-event-itemstack
 event-world
+event-itemstack
 ```
  
 </p></details>
@@ -266,33 +272,8 @@ event-world
   <th><div title="It means if you can cancel this event from happening or not."><a href ="http://bensku.github.io/Skript/effects.html#EffCancelEvent">Cancellable</a></div></th>
   <td>true</td>
 </table>
-</p></summary></details>
-<details><summary>Conditions</summary><p>
- 
-### Close GUI
-It should be used in {{effects|CreateEditGUI|creating or editting a gui}}, it is just an extra option to run a code before it closes. This is optinal.
- 
-```java
-create new gui with id "Backpack.%player%" with virtual chest:
-	run when close:
-		saveInventoryItems(player, gui-inventory)
-open last gui to player
-```
-<details><summary>Syntaxes</summary><p>
- 
-```java
-run (when|while) clos(e|ing) [[the] gui]
-```
- 
-</p></details>
-<p>
-</p>
-<table>
-  <th><div title="Since which version it was added.">Since</div></th>
-  <td>1.7.5</td>
-</table>
- 
----
+<br>
+## Conditions
  
 ### CondCanEat
 No description available yet.
@@ -482,6 +463,59 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
 </table>
+<br>
+## Effects
+ 
+### Cancel Drops
+Cancels the drops of items, experiences or both in death events, where it won't drop the **player** items (like gamerule KeepInventory), or cancel the item drop of break block event (for minecraft 1.12+ only).
+ 
+```java
+on death of player:
+	cancel the drops #It won't drop the experience and items.
+ 
+on break of diamond ore:
+	cancel the drops of items #It won't drop the items only.
+```
+<details><summary>Syntaxes</summary><p>
+ 
+```java
+cancel [the] drops
+cancel [the] drops of [e]xp[perience][s]
+cancel [the] drops of (inventory|items)
+```
+ 
+</p></details>
+<p>
+</p>
+<table>
+  <th><div title="Since which version it was added.">Since</div></th>
+  <td>1.0, 1.8.1 (block break event)</td>
+</table>
+ 
+---
+ 
+### Close GUI
+It should be used in {{effects|CreateEditGUI|creating or editting a gui}}, it is just an extra option to run a code before it closes. This is optinal.
+ 
+```java
+create new gui with id "Backpack.%player%" with virtual chest:
+	run when close:
+		saveInventoryItems(player, gui-inventory)
+open last gui to player
+```
+<details><summary>Syntaxes</summary><p>
+ 
+```java
+run (when|while) clos(e|ing) [[the] gui]
+```
+ 
+</p></details>
+<p>
+</p>
+<table>
+  <th><div title="Since which version it was added.">Since</div></th>
+  <td>1.7.5</td>
+</table>
  
 ---
  
@@ -514,103 +548,6 @@ create [a] [new] gui [[with id] %-string%] with %inventory% [and shape %-strings
 <table>
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.7.5</td>
-</table>
- 
----
- 
-### EffFormatGUI
-No description available yet.
- 
-**No examples available yet.**
-<details><summary>Syntaxes</summary><p>
- 
-```java
-(format|create|make) [a] gui slot [%-numbers%] of %players% with %itemstack% [to [do] nothing]
-(format|create|make) [a] gui slot [%-numbers%] of %players% with %itemstack% to (close|open %-inventory%) [(using|with) %-string/clickaction% [(button|click|action)]]
-(format|create|make) [a] gui slot [%-numbers%] of %players% with %itemstack% to (run|exe[cute]) [(using|with) %-string/clickaction% [(button|click|action)]]
-(format|create|make) [a] gui slot [%-numbers%] of %players% with %itemstack% to [(close|open %-inventory%) then] (run|exe[cute]) %commandsender% command %string% [(using|with) perm[ission] %-string%][[(,| and)] (using|with) %-string/clickaction% [(button|click|action)]][[(,| and)] (using|with) cursor [item] %-itemstack%]
-(format|create|make) [a] gui slot [%-numbers%] of %players% with %itemstack% to [(close|open %-inventory%) then] (run|exe[cute]) function <(.+)>([<.*?>])[[(,| and)] (using|with) %-string/clickaction% [(button|click|action)]][[(,| and)] (using|with) cursor [item] %-itemstack%]
-(format|create|make) [a] gui slot [%-numbers%] of %players% with %itemstack% to (run|exe[cute]) [gui [click]] event
-```
- 
-</p></details>
-<p>
-</p>
-<table>
-  <th><div title="Since which version it was added.">Since</div></th>
-  <td>1.0</td>
-</table>
- 
----
- 
-### Make GUI
-Used to format a gui slot inside of gui creation/editing section
- 
-**No examples available yet.**
-<details><summary>Syntaxes</summary><p>
- 
-```java
-(make|format) next gui [slot] (with|to) %itemstack%
-(make|format) gui [slot] %strings/numbers% (with|to) %itemstack%
-(un(make|format)|remove) next gui [slot]
-(un(make|format)|remove) gui [slot] %strings/numbers%
-(un(make|format)|remove) all gui [slot]
-```
- 
-</p></details>
-<p>
-</p>
-<table>
-  <th><div title="Since which version it was added.">Since</div></th>
-  <td>1.0</td>
-</table>
-</p></summary></details>
-<details><summary>Effects</summary><p>
- 
-### Cancel Drops
-Cancels the drops of items, experiences or both in death events, where it won't drop the **player** items (like gamerule KeepInventory), or cancel the item drop of break block event (for minecraft 1.12+ only).
- 
-```java
-on death of player:
-	cancel the drops #It won't drop the experience and items.
- 
-on break of diamond ore:
-	cancel the drops of items #It won't drop the items only.
-```
-<details><summary>Syntaxes</summary><p>
- 
-```java
-cancel [the] drops
-cancel [the] drops of [e]xp[perience][s]
-cancel [the] drops of (inventory|items)
-```
- 
-</p></details>
-<p>
-</p>
-<table>
-  <th><div title="Since which version it was added.">Since</div></th>
-  <td>1.0, 1.8.1 (block break event)</td>
-</table>
- 
----
- 
-### EffDebug
-No description available yet.
- 
-**No examples available yet.**
-<details><summary>Syntaxes</summary><p>
- 
-```java
-debug
-```
- 
-</p></details>
-<p>
-</p>
-<table>
-  <th><div title="Since which version it was added.">Since</div></th>
-  <td>1.0</td>
 </table>
  
 ---
@@ -666,6 +603,31 @@ No description available yet.
 [execute] [the] command %strings% by %players% with perm[ission] %string%
 [execute] [the] %players% command %strings% with perm[ission] %string%
 (let|make) %players% execute [[the] command] %strings% with perm[ission] %string%
+```
+ 
+</p></details>
+<p>
+</p>
+<table>
+  <th><div title="Since which version it was added.">Since</div></th>
+  <td>1.0</td>
+</table>
+ 
+---
+ 
+### EffFormatGUI
+No description available yet.
+ 
+**No examples available yet.**
+<details><summary>Syntaxes</summary><p>
+ 
+```java
+(format|create|make) [a] gui slot [%-numbers%] of %players% with %itemstack% [to [do] nothing]
+(format|create|make) [a] gui slot [%-numbers%] of %players% with %itemstack% to (close|open %-inventory%) [(using|with) %-string/clicktype% [(button|click|action)]]
+(format|create|make) [a] gui slot [%-numbers%] of %players% with %itemstack% to (run|exe[cute]) [(using|with) %-string/clicktype% [(button|click|action)]]
+(format|create|make) [a] gui slot [%-numbers%] of %players% with %itemstack% to [(close|open %-inventory%) then] (run|exe[cute]) %commandsender% command %string% [(using|with) perm[ission] %-string%][[(,| and)] (using|with) %-string/clicktype% [(button|click|action)]][[(,| and)] (using|with) cursor [item] %-itemstack%]
+(format|create|make) [a] gui slot [%-numbers%] of %players% with %itemstack% to [(close|open %-inventory%) then] (run|exe[cute]) function <(.+)>([<.*?>])[[(,| and)] (using|with) %-string/clicktype% [(button|click|action)]][[(,| and)] (using|with) cursor [item] %-itemstack%]
+(format|create|make) [a] gui slot [%-numbers%] of %players% with %itemstack% to (run|exe[cute]) [gui [click]] event
 ```
  
 </p></details>
@@ -904,8 +866,32 @@ eval[uate][ logging [[the] error[s]] in %-objects%][ with safety]: (%-strings%|<
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.7.5, 1.8 (filtering syntaxes)</td>
 </table>
-</p></summary></details>
-<details><summary>Expressions</summary><p>
+ 
+---
+ 
+### Make GUI
+Used to format a gui slot inside of gui creation/editing section
+ 
+**No examples available yet.**
+<details><summary>Syntaxes</summary><p>
+ 
+```java
+(make|format) next gui [slot] (with|to) %itemstack%
+(make|format) gui [slot] %strings/numbers% (with|to) %itemstack%
+(un(make|format)|remove) next gui [slot]
+(un(make|format)|remove) gui [slot] %strings/numbers%
+(un(make|format)|remove) all gui [slot]
+```
+ 
+</p></details>
+<p>
+</p>
+<table>
+  <th><div title="Since which version it was added.">Since</div></th>
+  <td>1.0</td>
+</table>
+<br>
+## Expressions
  
 ### All Recipes
 Returns all server recipes. You can get the {{expressions|RecipeIngredients|ingredients}} and the {{expressions|RecipeResult|result item}}.
@@ -1468,6 +1454,32 @@ No description available yet.
 ```java
 [the] horse style of %entity%
 %entity%'[s] horse style
+```
+ 
+</p></details>
+<p>
+</p>
+<table>
+  <th><div title="Since which version it was added.">Since</div></th>
+  <td>1.0</td>
+  <th><div title="What type it returns">Return type</div</th>
+
+  <td>Text</td>
+  <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
+  <td>set</td>
+</table>
+ 
+---
+ 
+### ExprHorseVariant
+No description available yet.
+ 
+**No examples available yet.**
+<details><summary>Syntaxes</summary><p>
+ 
+```java
+[the] horse variant of %entity%
+%entity%'[s] horse variant
 ```
  
 </p></details>
@@ -2180,66 +2192,6 @@ virtual %inventorytype% [inventory] [(named|with (name|title)) %-string%] with %
  
 ---
  
-### Knowledge Book
-It returns a knowledge book (1.12+ only) with given recipes.
- 
-```java
-#Make sure you have an updated aliases containing 'knowledge book'.
-give knowledge book with all recipes to player
-give knowledge book with all recipes of held item to player
-```
-<details><summary>Syntaxes</summary><p>
- 
-```java
-%itemstack% with [recipes] %recipes%
-```
- 
-</p></details>
-<p>
-</p>
-<table>
-  <th><div title="Since which version it was added.">Since</div></th>
-  <td>1.8</td>
-  <th><div title="What type it returns">Return type</div</th>
-
-  <td>Item / Material</td>
-  <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
-  <td>none</td>
-</table>
- 
----
- 
-### Knowledge Recipes
-It returns a list of recipes of a knowledge book. You can either set, add and remove recipes, and clear/delete them all.
- 
-```java
-set {_recipes::*} to knowledge recipes of held item #The held item must a be knowledge book
-add all recipes to knowledges of {_book}
-remove recipes of held item from knowledges of {_book}
-clear knowledges of held item
-```
-<details><summary>Syntaxes</summary><p>
- 
-```java
-[the] knowledge(s| recipes) of %itemstack%
-%itemstack%'[s] knowledge(s| recipes)
-```
- 
-</p></details>
-<p>
-</p>
-<table>
-  <th><div title="Since which version it was added.">Since</div></th>
-  <td>1.8</td>
-  <th><div title="What type it returns">Return type</div</th>
-
-  <td>Recipe</td>
-  <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
-  <td>add, set, remove and delete</td>
-</table>
- 
----
- 
 ### Last GUI/GUI from id
 It is used to return the last created gui or a gui from a string id.
  
@@ -2301,6 +2253,36 @@ on item damage:
   <th><div title="What type it returns">Return type</div</th>
 
   <td>integer</td>
+  <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
+  <td>none</td>
+</table>
+ 
+---
+ 
+### Minecraft Version
+Returns the minecraft version of {{types|Player|player}}.
+ 
+```java
+on join:
+if minecraft version of player is "1.9":
+send "You're joining with version %mc version of player%!"
+```
+<details><summary>Syntaxes</summary><p>
+ 
+```java
+[the] (mc|minecraft) version of %player%
+%player%'[s] (mc|minecraft) version
+```
+ 
+</p></details>
+<p>
+</p>
+<table>
+  <th><div title="Since which version it was added.">Since</div></th>
+  <td>1.0 (ProtocolSupport), 1.0.5 (ViaVersion)</td>
+  <th><div title="What type it returns">Return type</div</th>
+
+  <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
 </table>
@@ -2607,8 +2589,46 @@ split %string% (with|by|using) %number% [char[acter][s]]
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
 </table>
-</p></summary></details>
-<details><summary>Types</summary><p>
+<br>
+## Types
+ 
+### Click Type/Action
+Represents a click type of a inventory click event.
+ 
+```java
+on right click with compass:
+	wait a tick
+	create new gui with virtual chest: #TuSKe
+		make gui slot 0 with stonebrick:
+			if gui-click-type is left or right:
+				give gui-clicked-item to player
+	open last created gui to player
+ 
+on inventory click:
+	if click action is left mouse button or right mouse button: #Bensku's fork
+		give event-slot to player
+		cancel event
+```
+<table>
+  <tr>
+    <th>Pattern</th>
+    <td>click[ ](action[s]|type[s])<br>
+    </td>
+  </tr>
+  <tr>
+    <th>Usage</th>
+    <td>left mouse button, left mouse button with shift, right mouse button, right mouse button with shift, window border using right mouse button, window border using left mouse button, middle mouse button, number key, double click using mouse, drop key, drop key with control, creative action, unknown<br>
+    </td>
+  </tr>
+</table>
+<p>
+</p>
+<table>
+  <th><div title="Since which version it was added.">Since</div></th>
+  <td>1.6.2</td>
+</table>
+ 
+---
  
 ### Custom Enchantment
 It represents a custom enchantment. The values depends of the id name of {{effects|RegisterEnchantment|registered enchantment}}.
@@ -2661,6 +2681,44 @@ It represents a gui inventory, where the player can take items away from the inv
  
 ---
  
+### Inventory Action
+It represents a inventory action of a inventory click event.
+ 
+```java
+command /gui:
+	trigger:
+		create new gui with virtual chest: #TuSKe
+			make gui slot 0 with stonebrick:
+				if gui-inventory-action is move to other inventory:
+					send "You can take that item!"
+		open last created gui to player
+ 
+on inventory click:
+	if inventory action is move to other inventory:
+		send "You can't take that item!"
+		cancel event
+```
+<table>
+  <tr>
+    <th>Pattern</th>
+    <td>inventory[ ]action[s]<br>
+    </td>
+  </tr>
+  <tr>
+    <th>Usage</th>
+    <td>nothing, pickup all, pickup some, pickup half, pickup one item, place all, place some, place one, swap with cursor, drop all from cursor, drop one from cursor, drop all from slot, drop one from slot, instant move, hotbar move and readd, swap with hotbar, clone stack, collect to cursor, unknown<br>
+    </td>
+  </tr>
+</table>
+<p>
+</p>
+<table>
+  <th><div title="Since which version it was added.">Since</div></th>
+  <td>1.7.5</td>
+</table>
+ 
+---
+ 
 ### Inventory Type
 Represents the type of an inventory. {{effects|MakeGUI|TuSKe}} and {{expressions|BlankInventory|SkQuery}} uses in their expressions.
  
@@ -2678,7 +2736,7 @@ open virtual hopper named "Tittle" to player
   </tr>
   <tr>
     <th>Usage</th>
-    <td>chest, dispenser, dropper, furnace, workbench, crafting, enchanting, brewing, player, creative, merchant, ender chest, anvil, beacon, hopper, shulker box<br>
+    <td>chest, dispenser, dropper, furnace, workbench, crafting, enchanting, brewing, player, creative, merchant, ender chest, anvil, beacon, hopper<br>
     </td>
   </tr>
 </table>
@@ -2776,4 +2834,4 @@ command /gui:
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.7.5</td>
 </table>
-</p></summary></details>
+<br>
