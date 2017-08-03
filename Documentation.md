@@ -12,14 +12,14 @@ Current progress:
 - [x] Show some details of a syntax, such as return type and changers of expressions and event values.
 - [x] Fix some syntax in wrong section due to internal reasons.
 - [ ] Update all syntax to include a proper name, description and examples
- 
+
 ## Summary
   * [Events](#events)
   * [Conditions](#conditions)
   * [Effects](#effects)
   * [Expressions](#expressions)
   * [Types](#types)
-
+ 
 ## Events
  
 ### On Anvil Combine
@@ -66,10 +66,10 @@ No description available yet.
 <details><summary>Event values</summary><p>
  
 ```java
-event-player
-event-inventory
 event-string
+event-player
 event-itemstack
+event-inventory
 ```
  
 </p></details>
@@ -98,12 +98,12 @@ No description available yet.
 <details><summary>Event values</summary><p>
  
 ```java
-event-player
-event-inventory
+event-clicktype
 event-integer
 event-string
-event-clicktype
+event-player
 event-itemstack
+event-inventory
 ```
  
 </p></details>
@@ -132,10 +132,10 @@ No description available yet.
 <details><summary>Event values</summary><p>
  
 ```java
-event-player
-event-inventory
 event-string
+event-player
 event-itemstack
+event-inventory
 ```
  
 </p></details>
@@ -164,8 +164,8 @@ No description available yet.
 <details><summary>Event values</summary><p>
  
 ```java
-event-player
 event-string
+event-player
 event-itemstack
 ```
  
@@ -197,8 +197,8 @@ No description available yet.
 ```java
 event-player
 event-recipe
-event-inventory
 event-itemstack
+event-inventory
 ```
  
 </p></details>
@@ -227,8 +227,8 @@ No description available yet.
 <details><summary>Event values</summary><p>
  
 ```java
-event-player
 event-world
+event-player
 event-itemstack
 ```
  
@@ -258,9 +258,9 @@ No description available yet.
 <details><summary>Event values</summary><p>
  
 ```java
-event-entity
 event-block
 event-world
+event-entity
 ```
  
 </p></details>
@@ -272,7 +272,6 @@ event-world
   <th><div title="It means if you can cancel this event from happening or not."><a href ="http://bensku.github.io/Skript/effects.html#EffCancelEvent">Cancellable</a></div></th>
   <td>true</td>
 </table>
-
 ## Conditions
  
 ### CondCanEat
@@ -463,7 +462,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
 </table>
-
 ## Effects
  
 ### Cancel Drops
@@ -890,7 +888,6 @@ Used to format a gui slot inside of gui creation/editing section
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
 </table>
-
 ## Expressions
  
 ### All Recipes
@@ -917,7 +914,6 @@ command /recipes <integer=1>:
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.6.8, 1.7.5 (recipe type list)</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Recipe</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>remove, delete and reset</td>
@@ -946,7 +942,6 @@ send "Total: %size of all commands%"
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.6.9.7</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -974,7 +969,6 @@ alphabetical order of %objects%
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Object</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1016,7 +1010,6 @@ command %string%'[s] file location
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.6.9.6, 1.6.9.7</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1041,7 +1034,6 @@ accepted items for %customenchantment%
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>set</td>
@@ -1067,7 +1059,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Custom Enchantment</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>add, set, remove, remove all, delete and reset</td>
@@ -1092,7 +1083,6 @@ conflicts for %customenchantment%
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Custom Enchantment</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>add, set, remove, delete and reset</td>
@@ -1118,7 +1108,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>set</td>
@@ -1143,7 +1132,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Item / Material</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>add, set, remove, delete and reset</td>
@@ -1168,7 +1156,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>integer</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1193,7 +1180,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Experience</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>add, set, remove, delete and reset</td>
@@ -1219,7 +1205,6 @@ drops of %block% [(with|using) %-itemstack%]
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Item / Material</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1244,7 +1229,6 @@ enabled for %customenchantment%
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Boolean</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>set</td>
@@ -1270,7 +1254,6 @@ result of function %string(<.+?>)
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Object</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1296,7 +1279,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>integer</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>add, set, remove, delete and reset</td>
@@ -1322,7 +1304,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Date</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1348,7 +1329,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Number</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1386,7 +1366,6 @@ gui
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Object</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1411,7 +1390,6 @@ highest block at %location%
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Block</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>add, set, remove, remove all and delete</td>
@@ -1437,7 +1415,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>set</td>
@@ -1463,7 +1440,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>set</td>
@@ -1489,7 +1465,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>set</td>
@@ -1514,7 +1489,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Inventory</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>add, set, remove, remove all and delete</td>
@@ -1539,7 +1513,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>integer</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1564,7 +1537,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Item / Material</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1589,7 +1561,6 @@ item damage
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>integer</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>delete</td>
@@ -1615,7 +1586,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Item / Material</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1641,7 +1611,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Item / Material</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>set</td>
@@ -1667,7 +1636,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1693,7 +1661,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Object</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1719,7 +1686,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1745,7 +1711,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Number</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1771,7 +1736,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Damage Cause</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1797,7 +1761,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Date</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1823,7 +1786,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>integer</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>add, set and remove</td>
@@ -1848,7 +1810,6 @@ level of [custom enchantment] %customenchantment% of %itemstack%
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Number</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1873,7 +1834,6 @@ page %number% of %objects% with %number% lines
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Object</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1899,7 +1859,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -1925,7 +1884,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>set</td>
@@ -1951,7 +1909,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Number</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>add, set, remove, delete and reset</td>
@@ -1977,7 +1934,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Number</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>add, set, remove, delete and reset</td>
@@ -2002,7 +1958,6 @@ recipe from ingredients %itemstacks%
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Recipe</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -2028,7 +1983,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Recipe</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -2054,7 +2008,6 @@ random strings matching [pattern] %regex/string%
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -2079,7 +2032,6 @@ regex replace (all|every|first|) [pattern] %regex/string% with [group[s]] %strin
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -2104,7 +2056,6 @@ regex split %string% (with|using) [pattern] %regex/string%
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -2130,7 +2081,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Item / Material</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -2156,7 +2106,6 @@ No description available yet.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -2184,7 +2133,6 @@ virtual %inventorytype% [inventory] [(named|with (name|title)) %-string%] with %
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Inventory</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>add, set, remove, remove all and delete</td>
@@ -2221,7 +2169,6 @@ gui [with id] %string%
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.7.5</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>GUI</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>delete</td>
@@ -2251,7 +2198,6 @@ on item damage:
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.1</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>integer</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -2281,10 +2227,11 @@ send "You're joining with version %mc version of player%!"
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0 (ProtocolSupport), 1.0.5 (ViaVersion)</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
+  <th><div title="The necessary plugin to make it works.">Dependency</div</th>
+  <td>ProtocolSupport or ViaVersion</td>
 </table>
  
 ---
@@ -2309,7 +2256,6 @@ offline player from [uuid] %string%
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.7.1</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Offlineplayer</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -2339,7 +2285,6 @@ command /online:
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0 (player), 1.5.8 (server)</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Timespan</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>add, set, remove, delete and reset</td>
@@ -2370,7 +2315,6 @@ send "%money of player data of arg%"
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.1</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Player</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>add, remove and remove all</td>
@@ -2404,7 +2348,6 @@ set blue color of {_PlayerEquipaments::*} to 30
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.5.3 (single value of items), 1.6 (list values of items and color)</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>integer</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>set</td>
@@ -2434,7 +2377,6 @@ on spawn of rabbit:
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.0</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>set</td>
@@ -2463,7 +2405,6 @@ loop recipes of held item:
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.8</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -2493,7 +2434,6 @@ loop recipes of held item:
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.8</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -2527,7 +2467,6 @@ if regex error is set: #It will case there is a missing parentheses at the end.
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.7.1</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -2556,7 +2495,6 @@ set {_list::*} to regex split "%{VariableList::*}%" with list pattern
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.7.5</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Regex</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
@@ -2584,12 +2522,10 @@ split %string% (with|by|using) %number% [char[acter][s]]
   <th><div title="Since which version it was added.">Since</div></th>
   <td>1.6.8</td>
   <th><div title="What type it returns">Return type</div</th>
-
   <td>Text</td>
   <th><div title="The possible modifiers that this expression accepts."><a href="http://bensku.github.io/Skript/effects.html#EffChange">Changers</a></div></th>
   <td>none</td>
 </table>
-
 ## Types
  
 ### Click Type/Action
